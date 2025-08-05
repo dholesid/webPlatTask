@@ -1,0 +1,61 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 p-0">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <div class="col-md-10 p-0">
+      <app-navbar></app-navbar>
+
+      <div class="container">
+        <div class="user-table-container mt-4">
+          <h3>User Table</h3>
+          <hr />
+
+          <input
+            type="text"
+            placeholder="Search by name..."
+            [(ngModel)]="searchTerm"
+            (input)="searchUsers()"
+            class="search-input"
+          />
+
+          <div class="table-wrapper">
+            <!-- SINGLE TABLE with THEAD and TBODY -->
+            <table class="table table-borderless table-hover user-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>First name</th>
+                  <th>Last Name</th>
+                  <th>Gender</th>
+                  <th>Email Id</th>
+                  <th>Phone Number</th>
+                  <th>Birth date</th>
+                  <th>Image</th>
+                  <th>Edit</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+
+              <tbody class="table-scroll">
+                <tr *ngFor="let user of filteredUsers; let i = index" [hidden]="i >= 10">
+                  <td>{{ user.id }}</td>
+                  <td>{{ user.firstName }}</td>
+                  <td>{{ user.lastName }}</td>
+                  <td>{{ user.gender }}</td>
+                  <td class="email-wrap">{{ user.email }}</td>
+                  <td>{{ user.phone }}</td>
+                  <td>{{ user.birthDate }}</td>
+                  <td><img [src]="user.image" alt="User" class="user-img" /></td>
+                  <td><button class="btn btn-warning edit btn-sm">Edit</button></td>
+                  <td><a>View Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

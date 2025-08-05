@@ -1,0 +1,35 @@
+<div class="sidebar">
+  <div class="logo text-center">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <div class="menus">
+    <ul class="menu">
+      <li routerLink="/profile" routerLinkActive="active" (click)="setTitle('Dashboard')">
+        <span class="text">Dashboard</span>
+      </li>
+      <li routerLink="/users" routerLinkActive="active" (click)="setTitle('User Page')">
+        <span class="text">User Page</span>
+      </li>
+      <li routerLink="/products" routerLinkActive="active" (click)="setTitle('Product Page')">
+        <span class="text">Product Page</span>
+      </li>
+    </ul>
+
+
+    <ul class="bottom-menu">
+      <li>
+        <span class="icon"><i class="fa fa-cog"></i></span>
+        <span class="text">Setting</span>
+      </li>
+      <li>
+        <span class="icon"><i class="fa fa-question-circle"></i></span>
+        <span class="text">Help</span>
+      </li>
+      <li (click)="logout()">
+        <span class="icon"><i class="fa fa-sign-out-alt"></i></span>
+        <span class="text">Logout</span>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 p-0">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <div class="col-md-10 p-0">
+      <app-navbar></app-navbar>
+
+      <div class="container">
+        <div class="user-table-container mt-4">
+          <h3>Products Table</h3>
+          <hr>
+
+          <input type="text" placeholder="Search by price..." [(ngModel)]="searchTerm" (input)="searchProducts()"
+            class="search-input" />
+
+
+          <div class="table-wrapper">
+            <div class="table-scroll">
+              <table class="table table-borderless table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th style="width: 200px;">Title</th>
+                    <th style="width: 250px;">Description</th>
+                    <th style="width: 150px;">Category</th>
+                    <th style="width: 100px;">Price</th>
+                    <th style="width: 80px;">Image</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let product of filteredProducts; let i = index" [hidden]="i >= 10">
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.title }}</td>
+
+                    <td class="description-cell">
+                      <ng-container *ngIf="!product.showFull">
+                        {{ product.description | slice:0:50 }}<span *ngIf="product.description.length > 50">...</span>
+                        <button *ngIf="product.description.length > 50" class="view-more-btn"
+                          (click)="product.showFull = true">View More</button>
+                      </ng-container>
+                      <ng-container *ngIf="product.showFull">
+                        {{ product.description }}
+                        <button class="view-more-btn" (click)="product.showFull = false">View Less</button>
+                      </ng-container>
+                    </td>
+
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.price | currency }}</td>
+                    <td><img [src]="product.thumbnail" alt="Product" class="user-img" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

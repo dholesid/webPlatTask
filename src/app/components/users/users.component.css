@@ -1,0 +1,92 @@
+.user-table-container {
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px #0000001a;
+}
+
+.search-input {
+  margin-bottom: 15px;
+  padding: 6px 10px;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.table-wrapper {
+  border: none; 
+  overflow-y: auto;
+}
+
+.user-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgb(233, 232, 232);
+  z-index: 2;
+  
+}
+
+.user-table tbody {
+  display: block;
+  max-height: 400px;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.user-table thead,
+.user-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.user-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.user-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.email-wrap {
+  white-space: normal !important;
+  word-break: break-word;
+  max-width: 150px;
+}
+
+.table-borderless th,
+.table-borderless td {
+  border: none !important;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+a:hover {
+  text-decoration: none;
+  color: black;
+  cursor: pointer;
+}
+
+
+.table-wrapper::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+
+.table-wrapper {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.edit{
+    border-radius: 20px;
+    width: 5em;
+}
